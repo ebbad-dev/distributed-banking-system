@@ -1,0 +1,50 @@
+package com.distributedbank.test;
+
+import com.distributedbank.audit.model.SecurityLog;
+
+public class SecurityLogTest {
+
+    public static void main(String[] args) {
+        System.out.println("=== TESTING MODEL: SecurityLog ===");
+
+        // 1. Setup Test Data
+        String message = "Suspicious Login";
+        String userId = "USER-ADMIN";
+        String eventType = "AUTH_FAILURE";
+
+        // 2. Instantiate
+        SecurityLog log = new SecurityLog(message, userId, eventType);
+
+        // 3. Verify Specific Fields
+        boolean userMatch = log.getUserId().equals(userId);
+        boolean eventMatch = log.getEventType().equals(eventType);
+        
+        if (userMatch && eventMatch) {
+             System.out.println("✅ User & Event Type Check: PASSED");
+        } else {
+             System.err.println("❌ User & Event Type Check: FAILED");
+        }
+
+        // 4. Verify Inherited Fields
+        if (log.getMessage().equals(message)) {
+             System.out.println("✅ Message Check: PASSED");
+        } else {
+             System.err.println("❌ Message Check: FAILED");
+        }
+
+        // 5. Verify BaseEntity Fields
+        if (log.getId() != null) {
+             System.out.println("✅ BaseEntity ID Check: PASSED");
+        } else {
+             System.err.println("❌ BaseEntity ID Check: FAILED");
+        }
+
+        // 6. Verify toString()
+        String str = log.toString();
+        if (str.contains("[Security Log]") && str.contains(userId) && str.contains(eventType)) {
+            System.out.println("✅ toString() Output: PASSED");
+        } else {
+            System.err.println("❌ toString() Output: FAILED -> " + str);
+        }
+    }
+}

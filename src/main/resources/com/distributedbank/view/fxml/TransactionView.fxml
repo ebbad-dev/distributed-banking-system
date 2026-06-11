@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.distributedbank.view.javafxcontrollers.TransactionViewController"
+      prefHeight="600.0" prefWidth="800.0"
+      spacing="20" alignment="CENTER" style="-fx-background-color: white;">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Transaction Portal" textFill="#003d7a">
+        <font>
+            <Font name="System Bold" size="32.0"/>
+        </font>
+        <VBox.margin>
+            <Insets bottom="5.0" />
+        </VBox.margin>
+    </Label>
+
+    <Label text="Secure Fund Transfer System" textFill="#666666">
+        <font>
+            <Font size="16.0"/>
+        </font>
+        <VBox.margin>
+            <Insets bottom="25.0" />
+        </VBox.margin>
+    </Label>
+
+    <VBox spacing="15" maxWidth="450" alignment="CENTER">
+
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Source Account ID" style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;"/>
+            <TextField fx:id="sourceAccountField" promptText="Enter Sender ID"
+                       style="-fx-pref-height: 45; -fx-background-radius: 5; -fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: white; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Destination Account ID" style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;"/>
+            <TextField fx:id="destAccountField" promptText="Enter Receiver ID"
+                       style="-fx-pref-height: 45; -fx-background-radius: 5; -fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: white; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Amount (USD)" style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;"/>
+            <TextField fx:id="amountField" promptText="0.00"
+                       style="-fx-pref-height: 45; -fx-background-radius: 5; -fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: white; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Destination Bank ID (Optional)" style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;"/>
+            <TextField fx:id="destBankField" promptText="Leave empty for internal transfer"
+                       style="-fx-pref-height: 45; -fx-background-radius: 5; -fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: white; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <Button text="EXECUTE TRANSACTION" onAction="#handleTransfer" maxWidth="Infinity"
+                style="-fx-background-color: #004d8a; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-pref-height: 50; -fx-cursor: hand; -fx-background-radius: 5;">
+            <VBox.margin>
+                <Insets top="15.0" />
+            </VBox.margin>
+        </Button>
+
+        <Label fx:id="statusLabel" text="Ready" wrapText="true" textAlignment="CENTER" style="-fx-font-size: 13px; -fx-text-fill: #666;"/>
+    </VBox>
+
+    <Button text="← Back to Main Menu" onAction="#handleBack"
+            style="-fx-background-color: transparent; -fx-text-fill: #004d8a; -fx-font-size: 14px; -fx-cursor: hand;">
+        <VBox.margin>
+            <Insets top="10.0" />
+        </VBox.margin>
+    </Button>
+    
+</VBox>

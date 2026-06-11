@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.distributedbank.view.javafxcontrollers.AccountViewController"
+            fitToWidth="true"
+            style="-fx-background-color: #f5f5f5;">
+
+    <VBox alignment="TOP_CENTER" spacing="30" style="-fx-background-color: #f5f5f5;">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+
+        <!-- Main Card Container -->
+        <VBox alignment="CENTER" spacing="35" maxWidth="950" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets top="50" right="60" bottom="50" left="60"/>
+            </padding>
+
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="Account Management" textFill="#003d7a">
+                    <font>
+                        <Font name="System Bold" size="36"/>
+                    </font>
+                </Label>
+                <Label text="Comprehensive Banking Solutions" textFill="#888888">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+            </VBox>
+
+            <!-- Main Content - Two Columns -->
+            <HBox spacing="50" alignment="TOP_CENTER">
+
+                <!-- LEFT COLUMN - Operations -->
+                <VBox spacing="25" prefWidth="420">
+
+                    <!-- SEARCH SECTION -->
+                    <VBox spacing="15" style="-fx-background-color: #f9f9f9; -fx-background-radius: 8; -fx-padding: 25;">
+                        <Label text="Search Account" textFill="#003d7a">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+
+                        <VBox spacing="8">
+                            <Label text="Account ID" textFill="#333333">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <TextField fx:id="searchAccountIdField"
+                                       promptText="Enter Account ID"
+                                       prefHeight="45"
+                                       style="-fx-background-color: white; -fx-border-color: #d0d0d0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 14; -fx-padding: 10;"/>
+                        </VBox>
+
+                        <Button text="SEARCH ACCOUNT"
+                                onAction="#handleSearchAccount"
+                                prefHeight="45"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #0066b3; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    </VBox>
+
+                    <!-- CREATE ACCOUNT SECTION -->
+                    <VBox spacing="15" style="-fx-background-color: #f9f9f9; -fx-background-radius: 8; -fx-padding: 25;">
+                        <Label text="Create New Account" textFill="#003d7a">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+
+                        <VBox spacing="8">
+                            <Label text="Customer Name" textFill="#333333">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <TextField fx:id="customerNameField"
+                                       promptText="Full Name"
+                                       prefHeight="45"
+                                       style="-fx-background-color: white; -fx-border-color: #d0d0d0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 14; -fx-padding: 10;"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label text="Email Address" textFill="#333333">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <TextField fx:id="customerEmailField"
+                                       promptText="email@example.com"
+                                       prefHeight="45"
+                                       style="-fx-background-color: white; -fx-border-color: #d0d0d0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 14; -fx-padding: 10;"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label text="Phone Number" textFill="#333333">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <TextField fx:id="customerPhoneField"
+                                       promptText="+1 555 123 4567"
+                                       prefHeight="45"
+                                       style="-fx-background-color: white; -fx-border-color: #d0d0d0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 14; -fx-padding: 10;"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label text="Account Type" textFill="#333333">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <ComboBox fx:id="accountTypeComboBox"
+                                      prefHeight="45"
+                                      maxWidth="Infinity"
+                                      style="-fx-background-color: white; -fx-border-color: #d0d0d0; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+                        </VBox>
+
+                        <Button text="CREATE ACCOUNT"
+                                onAction="#handleCreateAccount"
+                                prefHeight="45"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    </VBox>
+
+                    <!-- ACCOUNT OPERATIONS SECTION -->
+                    <VBox spacing="15" style="-fx-background-color: #f9f9f9; -fx-background-radius: 8; -fx-padding: 25;">
+                        <Label text="Account Operations" textFill="#003d7a">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+
+                        <VBox spacing="8">
+                            <Label text="Amount (USD)" textFill="#333333">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <TextField fx:id="amountField"
+                                       promptText="0.00"
+                                       prefHeight="45"
+                                       style="-fx-background-color: white; -fx-border-color: #d0d0d0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 14; -fx-padding: 10;"/>
+                        </VBox>
+
+                        <HBox spacing="12">
+                            <Button text="DEPOSIT"
+                                    onAction="#handleDeposit"
+                                    prefHeight="45"
+                                    HBox.hgrow="ALWAYS"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #0066b3; -fx-text-fill: white; -fx-font-size: 12; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+                            <Button text="WITHDRAW"
+                                    onAction="#handleWithdraw"
+                                    prefHeight="45"
+                                    HBox.hgrow="ALWAYS"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-size: 12; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        </HBox>
+
+                        <HBox spacing="12">
+                            <Button text="FREEZE"
+                                    onAction="#handleFreezeAccount"
+                                    prefHeight="45"
+                                    HBox.hgrow="ALWAYS"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #ffc107; -fx-text-fill: #333; -fx-font-size: 12; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+                            <Button text="CLOSE"
+                                    onAction="#handleCloseAccount"
+                                    prefHeight="45"
+                                    HBox.hgrow="ALWAYS"
+                                    maxWidth="Infinity"
+                                    style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-size: 12; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        </HBox>
+                    </VBox>
+
+                </VBox>
+
+                <!-- RIGHT COLUMN - Account Details -->
+                <VBox spacing="20" prefWidth="420">
+
+                    <!-- ACCOUNT DETAILS SECTION -->
+                    <VBox spacing="15" style="-fx-background-color: #f9f9f9; -fx-background-radius: 8; -fx-padding: 25;">
+                        <Label text="Account Details" textFill="#003d7a">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+
+                        <GridPane hgap="20" vgap="15">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="38"/>
+                                <ColumnConstraints percentWidth="62"/>
+                            </columnConstraints>
+
+                            <Label text="Account ID:" GridPane.rowIndex="0" textFill="#555555">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="accountIdLabel"
+                                   text="--"
+                                   GridPane.rowIndex="0"
+                                   GridPane.columnIndex="1"
+                                   textFill="#003d7a"
+                                   wrapText="true">
+                                <font>
+                                    <Font size="13"/>
+                                </font>
+                            </Label>
+
+                            <Label text="Type:" GridPane.rowIndex="1" textFill="#555555">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="accountTypeLabel"
+                                   text="--"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="1"
+                                   textFill="#333333">
+                                <font>
+                                    <Font size="13"/>
+                                </font>
+                            </Label>
+
+                            <Label text="Customer:" GridPane.rowIndex="2" textFill="#555555">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="customerNameLabel"
+                                   text="--"
+                                   GridPane.rowIndex="2"
+                                   GridPane.columnIndex="1"
+                                   textFill="#333333"
+                                   wrapText="true">
+                                <font>
+                                    <Font size="13"/>
+                                </font>
+                            </Label>
+
+                            <Label text="Email:" GridPane.rowIndex="3" textFill="#555555">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="customerEmailLabel"
+                                   text="--"
+                                   GridPane.rowIndex="3"
+                                   GridPane.columnIndex="1"
+                                   textFill="#333333"
+                                   wrapText="true">
+                                <font>
+                                    <Font size="13"/>
+                                </font>
+                            </Label>
+
+                            <Label text="Phone:" GridPane.rowIndex="4" textFill="#555555">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="customerPhoneLabel"
+                                   text="--"
+                                   GridPane.rowIndex="4"
+                                   GridPane.columnIndex="1"
+                                   textFill="#333333">
+                                <font>
+                                    <Font size="13"/>
+                                </font>
+                            </Label>
+
+                            <Label text="Balance:" GridPane.rowIndex="5" textFill="#555555">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="balanceLabel"
+                                   text="--"
+                                   GridPane.rowIndex="5"
+                                   GridPane.columnIndex="1"
+                                   textFill="#28a745">
+                                <font>
+                                    <Font name="System Bold" size="16"/>
+                                </font>
+                            </Label>
+
+                            <Label text="Status:" GridPane.rowIndex="6" textFill="#555555">
+                                <font>
+                                    <Font name="System Bold" size="13"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="accountStatusLabel"
+                                   text="--"
+                                   GridPane.rowIndex="6"
+                                   GridPane.columnIndex="1"
+                                   textFill="#333333">
+                                <font>
+                                    <Font size="13"/>
+                                </font>
+                            </Label>
+                        </GridPane>
+
+                        <Button text="REFRESH DETAILS"
+                                onAction="#handleRefresh"
+                                prefHeight="45"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #0066b3; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;">
+                            <VBox.margin>
+                                <Insets top="10"/>
+                            </VBox.margin>
+                        </Button>
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- Status Label -->
+            <Label fx:id="statusLabel"
+                   text="Ready"
+                   textFill="#888888"
+                   style="-fx-font-size: 13;"/>
+
+            <!-- Back to Main Menu Link -->
+            <Hyperlink text="← Back to Main Menu"
+                       onAction="#handleBackToMenu"
+                       style="-fx-text-fill: #0066b3; -fx-font-size: 13;"/>
+
+        </VBox>
+
+    </VBox>
+</ScrollPane>

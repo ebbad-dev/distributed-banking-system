@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #003d7a;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.distributedbank.view.javafxcontrollers.MainMenuController">
+   <top>
+      <VBox alignment="CENTER" style="-fx-background-color: #002d5a; -fx-border-color: #004d8a; -fx-border-width: 0 0 2 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+         </padding>
+      </VBox>
+   </top>
+   <center>
+      <VBox alignment="CENTER" prefWidth="600.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="40.0" left="50.0" right="50.0" top="50.0" />
+         </padding>
+         <children>
+            <Label style="-fx-text-fill: #f5f4f4;" text="DISTRIBUTED BANKING SYSTEM" textFill="#f5f4f4">
+               <font>
+                  <Font name="System Bold" size="32.0" />
+               </font>
+            </Label>
+            <Label style="-fx-text-fill: #f5f4f4;" text="Welcome, Admin - Select an Option" textFill="#f5f4f4">
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="15.0" />
+               </VBox.margin>
+            </Label>
+            <VBox alignment="CENTER" prefHeight="247.0" prefWidth="675.0" spacing="20.0">
+               <children>
+                  <HBox alignment="CENTER" prefHeight="45.0" prefWidth="699.0" spacing="15.0" style="-fx-border-width: 0 0 0 4; -fx-padding: 0 0 0 10;">
+                     <children>
+                        <Label text="🏛" textFill="#f2e720">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#handleBankManagement" prefHeight="45.0" prefWidth="350.0" style="-fx-background-color: #004d8a; -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: #0066b3; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" text="Bank Management" textFill="#f5f4f4" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" spacing="15.0" style="-fx-border-width: 0 0 0 4; -fx-padding: 0 0 0 10;">
+                     <children>
+                        <Label text="💼" textFill="#a15a23ec">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#handleAccountManagement" prefHeight="45.0" prefWidth="350.0" style="-fx-background-color: #004d8a; -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: #0066b3; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" text="Account Management" textFill="#f5f4f4" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" spacing="15.0" style="-fx-border-width: 0 0 0 4; -fx-padding: 0 0 0 10;">
+                     <children>
+                        <Label text="💸" textFill="#46b214">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#handleTransactions" prefHeight="45.0" prefWidth="350.0" style="-fx-background-color: #004d8a; -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: #0066b3; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" text="Transactions" textFill="#f5f4f4" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" spacing="15.0" style="-fx-border-width: 0 0 0 4; -fx-padding: 0 0 0 10;">
+                     <children>
+                        <Label text="📋" textFill="#948269">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#handleAuditLogs" prefHeight="45.0" prefWidth="350.0" style="-fx-background-color: #004d8a; -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: #0066b3; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" text="Audit Logs" textFill="#f5f4f4" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" spacing="10.0">
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Label style="-fx-text-fill: #f5f4f4;" text="Status:" textFill="#f5f4f4">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2cd021; -fx-font-weight: bold;" text="System Online" textFill="#2cd021">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2cd021; -fx-background-color: rgba(0, 255, 0, 0.2); -fx-padding: 3 8 3 8; -fx-background-radius: 4; -fx-border-color: #2cd021; -fx-border-width: 1; -fx-border-radius: 4;" text="✓" textFill="#2cd021">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

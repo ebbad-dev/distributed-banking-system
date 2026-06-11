@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.distributedbank.view.javafxcontrollers.BankViewController"
+
+            prefWidth="800.0"
+            prefHeight="600.0"
+            minWidth="800.0"
+            minHeight="600.0"
+
+            style="-fx-background-color: #f7f9fc;">
+
+    <!-- ===== TOP HEADER ===== -->
+    <top>
+        <VBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <Label text="Bank Management" textFill="#003d7a">
+                <font>
+                    <Font name="System Bold" size="36"/>
+                </font>
+            </Label>
+
+            <Label text="Comprehensive Banking Solutions"
+                   textFill="#7a7a7a"/>
+        </VBox>
+    </top>
+
+    <!-- ===== CENTER CONTENT ===== -->
+    <center>
+        <HBox spacing="30" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <!-- LEFT CARD -->
+            <VBox spacing="20"
+                  prefWidth="350"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 5);">
+
+                <padding>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
+                </padding>
+
+                <Label text="Create Bank"
+                       textFill="#0a3d62"
+                       style="-fx-font-weight: bold;"/>
+
+                <VBox spacing="5">
+                    <Label text="Bank Identifier"/>
+                    <TextField fx:id="bankIdField" promptText="e.g. HBL001"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Bank Name"/>
+                    <TextField fx:id="bankNameField" promptText="Habib Bank Limited"/>
+                </VBox>
+
+                <Button text="CREATE BANK"
+                        prefHeight="40"
+                        onAction="#handleCreateBank"
+                        style="-fx-background-color: #0a66c2;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Separator/>
+
+                <Label text="Create Branch"
+                       textFill="#0a3d62"
+                       style="-fx-font-weight: bold;"/>
+
+                <VBox spacing="5">
+                    <Label text="Branch Identifier"/>
+                    <TextField fx:id="branchIdField" promptText="e.g. BR001"/>
+                </VBox>
+
+                <Button text="CREATE BRANCH"
+                        prefHeight="40"
+                        onAction="#handleCreateBranch"
+                        style="-fx-background-color: #e6f0fa;
+                               -fx-text-fill: #0a66c2;"/>
+            </VBox>
+
+            <!-- RIGHT CARD -->
+            <VBox spacing="20"
+                  prefWidth="380"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 5);">
+
+                <padding>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
+                </padding>
+
+                <Label text="Bank Details"
+                       textFill="#0a3d62"
+                       style="-fx-font-weight: bold;"/>
+
+                <TextArea fx:id="outputArea"
+                          editable="false"
+                          wrapText="true"
+                          promptText="Bank details will appear here..."
+                          prefHeight="220"/>
+
+                <HBox spacing="10">
+                    <Button text="Search Bank by ID"
+                            HBox.hgrow="ALWAYS"
+                            onAction="#handleGetBank"
+                            style="-fx-background-color: #0a66c2;
+                                   -fx-text-fill: white;"/>
+
+                    <Button text="LIST ALL BANKS"
+                            HBox.hgrow="ALWAYS"
+                            onAction="#handleListBanks"
+                            style="-fx-background-color: #f2f2f2;"/>
+                </HBox>
+
+                <Label fx:id="statusLabel"
+                       text="Ready"
+                       textFill="#666666"/>
+            </VBox>
+
+        </HBox>
+    </center>
+
+    <!-- ===== BOTTOM ===== -->
+    <bottom>
+        <HBox alignment="CENTER" prefHeight="50" spacing="10">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+
+            <Button text="← Back to Main Menu"
+                    onAction="#handleBack"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #0a66c2;
+                           -fx-font-weight: bold;"
+                    prefHeight="30"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

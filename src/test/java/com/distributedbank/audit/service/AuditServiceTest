@@ -1,0 +1,71 @@
+package com.distributedbank.test;
+
+import com.distributedbank.audit.service.AuditService;
+import com.distributedbank.audit.model.AuditLog;
+import com.distributedbank.audit.model.FailureLog;
+import com.distributedbank.common.DatabaseInitializer;
+import com.distributedbank.transaction.model.Transaction; // Ensure you have this class
+import java.util.List;
+
+public class AuditServiceTest {
+
+    public static void main(String[] args) throws InterruptedException {
+        System.out.println("=== TESTING SERVICE: AuditService ===");
+
+        // 1. Initialize DB
+        try {
+            DatabaseInitializer.initializeDatabase();
+            System.out.println(">> Database Initialized.");
+        } catch (Exception e) {
+            System.out.println(">> Database check skipped.");
+        }
+
+        // --- TEST 1: Async Logging ---
+        System.out.println("1. Sending Logs Asynchronously...");
+
+        // Mock Data
+        // Assuming Transaction constructor: (ID, Source, Dest, Amount, State)
+        Transaction mockTx = new Transaction("TX-SERV-100", "ACC-A", "ACC-B", 500.0, "COMPLETED");
+
+        // Call Static Methods
+        AuditService.recordTransaction(mockTx, "Service Test Payment");
+        AuditService.logSecurityEvent("ADMIN_USER", "SERVICE_TEST_LOGIN");
+        AuditService.logSystemFailure("NETWORK_ERROR", "Service Test Connection Lost");
+
+        System.out.println("   (Logs sent. Waiting 2 seconds for background thread...)");
+        
+        // CRITICAL: Wait for the Async Executor to finish writing to DB
+        Thread.sleep(2000); 
+
+        // --- TEST 2: Verify Persistence ---
+        System.out.print("2. Verifying Logs in Database... ");
+        
+        List<AuditLog> allLogs = AuditService.getAllLogs();
+        
+        // We look for the specific logs we just created
+        boolean txFound = allLogs.stream().anyMatch(l -> l.getMessage().contains("Service Test Payment"));
+        boolean secFound = allLogs.stream().anyMatch(l -> l.getMessage().contains("SERVICE_TEST_LOGIN"));
+        boolean failFound = allLogs.stream().anyMatch(l -> 
+            l instanceof FailureLog && l.getMessage().contains("Service Test Connection Lost")
+        );
+
+        if (txFound && secFound && failFound) {
+            System.out.println("PASSED ✅");
+            System.out.println("   (Found " + allLogs.size() + " total logs)");
+        } else {
+            System.err.println("FAILED ❌ (One or more logs missing)");
+            System.err.println("   Tx Found: " + txFound);
+            System.err.println("   Security Found: " + secFound);
+            System.err.println("   Failure Found: " + failFound);
+        }
+
+        // --- TEST 3: Shutdown ---
+        System.out.print("3. Testing Shutdown... ");
+        try {
+            AuditService.shutdown();
+            System.out.println("PASSED ✅");
+        } catch (Exception e) {
+            System.err.println("FAILED ❌");
+        }
+    }
+}

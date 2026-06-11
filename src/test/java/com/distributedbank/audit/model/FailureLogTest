@@ -1,0 +1,50 @@
+package com.distributedbank.test;
+
+import com.distributedbank.audit.model.FailureLog;
+
+public class FailureLogTest {
+
+    public static void main(String[] args) {
+        System.out.println("=== TESTING MODEL: FailureLog ===");
+
+        // 1. Setup Test Data
+        String message = "Database Timeout";
+        String failureType = "DB_CONNECTION_ERROR";
+        String txId = "TX-555";
+
+        // 2. Instantiate
+        FailureLog log = new FailureLog(message, failureType, txId);
+
+        // 3. Verify Specific Fields
+        boolean typeMatch = log.getFailureType().equals(failureType);
+        boolean txMatch = log.getTransactionId().equals(txId);
+
+        if (typeMatch && txMatch) {
+             System.out.println("✅ Failure Type & TxID Check: PASSED");
+        } else {
+             System.err.println("❌ Failure Type & TxID Check: FAILED");
+        }
+
+        // 4. Verify Inherited Fields
+        if (log.getMessage().equals(message)) {
+             System.out.println("✅ Message Check: PASSED");
+        } else {
+             System.err.println("❌ Message Check: FAILED");
+        }
+
+        // 5. Verify BaseEntity Fields
+        if (log.getId() != null) {
+             System.out.println("✅ BaseEntity ID Check: PASSED");
+        } else {
+             System.err.println("❌ BaseEntity ID Check: FAILED");
+        }
+
+        // 6. Verify toString()
+        String str = log.toString();
+        if (str.contains("[Failure Log]") && str.contains(failureType)) {
+            System.out.println("✅ toString() Output: PASSED");
+        } else {
+            System.err.println("❌ toString() Output: FAILED -> " + str);
+        }
+    }
+}

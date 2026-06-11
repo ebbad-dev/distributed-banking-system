@@ -1,0 +1,48 @@
+package com.distributedbank.test;
+
+import com.distributedbank.audit.model.TransactionLog;
+
+public class TransactionLogTest {
+
+    public static void main(String[] args) {
+        System.out.println("=== TESTING MODEL: TransactionLog ===");
+
+        // 1. Setup Test Data
+        String message = "Payment Processed";
+        String txId = "TX-98765";
+
+        // 2. Instantiate
+        // (Constructor sets Message and TxID. BaseEntity sets ID + Dates automatically)
+        TransactionLog log = new TransactionLog(message, txId);
+
+        // 3. Verify Specific Fields
+        if (log.getTransactionId().equals(txId)) {
+             System.out.println("✅ Transaction ID Check: PASSED");
+        } else {
+             System.err.println("❌ Transaction ID Check: FAILED");
+        }
+
+        // 4. Verify Inherited Fields (from AuditLog)
+        if (log.getMessage().equals(message)) {
+             System.out.println("✅ Message Check: PASSED");
+        } else {
+             System.err.println("❌ Message Check: FAILED");
+        }
+
+        // 5. Verify BaseEntity Fields (ID and Timestamps)
+        if (log.getId() != null && log.getCreatedAt() != null) {
+             System.out.println("✅ BaseEntity (ID/Date) Check: PASSED");
+        } else {
+             System.err.println("❌ BaseEntity Check: FAILED (ID or Date is null)");
+        }
+
+        // 6. Verify toString()
+        String str = log.toString();
+        if (str.contains("[Transaction Log]") && str.contains(txId)) {
+            System.out.println("✅ toString() Output: PASSED");
+        } else {
+            System.err.println("❌ toString() Output: FAILED -> " + str);
+        }
+    }
+}
+  
